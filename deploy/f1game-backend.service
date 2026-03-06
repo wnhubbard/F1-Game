@@ -1,0 +1,15 @@
+[Unit]
+Description=F1 Arcade Racer Backend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/will/F1-Game/backend
+ExecStart=/home/will/F1-Game/backend/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8001
+# Include nvm node path so 'claude' CLI is available for the roast endpoint
+Environment=PATH=/home/will/.nvm/versions/node/v22.22.0/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

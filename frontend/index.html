@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>F1 ARCADE RACER</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="portrait-hint" class="portrait-hint">ROTATE FOR BEST EXPERIENCE &#8635;</div>
+  <div id="game-outer">
+  <div id="game-wrapper">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <!-- MENU OVERLAY -->
+    <div id="menu" class="overlay active">
+      <div class="menu-inner">
+        <div class="title-block">
+          <div class="title-line1">F1</div>
+          <div class="title-line2">ARCADE RACER</div>
+          <div class="title-sub">2026 SEASON</div>
+        </div>
+
+        <div class="section-label">SELECT TEAM</div>
+        <div id="team-grid">
+          <button class="team-btn" data-team="Mercedes" data-color="#00D2BE">
+            <span class="team-dot" style="background:#00D2BE"></span> MERCEDES
+          </button>
+          <button class="team-btn" data-team="Red Bull" data-color="#0600EF">
+            <span class="team-dot" style="background:#0600EF"></span> RED BULL
+          </button>
+          <button class="team-btn" data-team="Ferrari" data-color="#DC0000">
+            <span class="team-dot" style="background:#DC0000"></span> FERRARI
+          </button>
+          <button class="team-btn" data-team="McLaren" data-color="#FF8000">
+            <span class="team-dot" style="background:#FF8000"></span> McLAREN
+          </button>
+        </div>
+
+        <div class="section-label">DRIVER NAME</div>
+        <input id="driver-name" type="text" maxlength="15" placeholder="ENTER NAME" autocomplete="off" spellcheck="false" />
+
+        <div class="section-label">SELECT TRACK</div>
+        <div id="track-select">
+          <button class="track-btn active" data-level="1">1. MONACO ★</button>
+          <button class="track-btn" data-level="2">2. MONZA ★★</button>
+          <button class="track-btn" data-level="3">3. SILVERSTONE ★★★</button>
+          <button class="track-btn" data-level="4">4. SUZUKA ★★★★</button>
+          <button class="track-btn" data-level="5">5. SPA ★★★★★</button>
+          <button class="track-btn" data-level="6">6. SINGAPORE ★★★★★★</button>
+        </div>
+
+        <button id="start-btn" class="big-btn">RACE!</button>
+        <button id="lb-btn" class="small-btn">LEADERBOARD</button>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN OVERLAY -->
+    <div id="countdown" class="overlay">
+      <div class="countdown-inner">
+        <div id="roast-text" class="roast-marquee"></div>
+        <div id="count-number" class="count-number"></div>
+      </div>
+    </div>
+
+    <!-- HUD (during race) -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-label">SPEED</div>
+        <div id="hud-speed" class="hud-value">0</div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-label">TRACK</div>
+        <div id="hud-track" class="hud-value">MONACO</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-label">TIME</div>
+        <div id="hud-time" class="hud-value">0:00.000</div>
+      </div>
+      <button id="mute-btn" class="mute-btn">🔊</button>
+      <button id="esc-btn" class="esc-btn" onclick="document.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true}))">✕ MENU</button>
+    </div>
+
+    <!-- FINISH OVERLAY -->
+    <div id="finish" class="overlay">
+      <div class="finish-inner">
+        <div class="finish-title">FINISH!</div>
+        <div id="finish-time" class="finish-time"></div>
+        <div id="finish-rank" class="finish-rank"></div>
+        <button id="retry-btn" class="big-btn">RETRY</button>
+        <button id="menu-btn" class="big-btn secondary">MENU</button>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD OVERLAY -->
+    <div id="leaderboard" class="overlay">
+      <div class="lb-inner">
+        <div class="lb-title">LEADERBOARD</div>
+        <div id="lb-track-tabs" class="lb-tabs">
+          <button class="lb-tab active" data-level="1">MON</button>
+          <button class="lb-tab" data-level="2">MON2</button>
+          <button class="lb-tab" data-level="3">SIL</button>
+          <button class="lb-tab" data-level="4">SUZ</button>
+          <button class="lb-tab" data-level="5">SPA</button>
+          <button class="lb-tab" data-level="6">SIN</button>
+        </div>
+        <div id="lb-table"></div>
+        <button id="lb-close-btn" class="big-btn">BACK</button>
+      </div>
+    </div>
+    <!-- TOUCH CONTROLS (shown during race on touch devices) -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <button id="btn-left"  class="tc-btn tc-left"  aria-label="Steer Left">&#9664;</button>
+      <button id="btn-right" class="tc-btn tc-right" aria-label="Steer Right">&#9654;</button>
+      <button id="btn-gas"   class="tc-btn tc-gas"   aria-label="Gas">GAS</button>
+      <button id="btn-brake" class="tc-btn tc-brake" aria-label="Brake">BRAKE</button>
+    </div>
+  </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
